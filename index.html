@@ -1,0 +1,767 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap');
+
+:root{
+  --parch:#f5f0e8; --parch2:#ede7d5; --parch3:#e4dcc8;
+  --g1:#1a5c2e; --g2:#2a7a40; --g3:#3da058; --g4:#6abf7a;
+  --gold:#c8941a; --gold2:#e8a020; --gold-l:#fdf5e0;
+  --text:#1a1a0e; --text2:#3a3a28; --text3:#7a7a60;
+  --border:#ccc4a8; --border2:#b8b098;
+  --white:#fff;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --cond:'Barlow Condensed',sans-serif;
+  --sans:'Barlow',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--parch);-webkit-font-smoothing:antialiased;font-size:14px}
+
+/* ── SCROLLABLE WRAPPER ── */
+.site{min-height:100vh;overflow-y:auto}
+
+/* ── TOPNAV ── */
+.tnav{background:var(--g1);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(200,148,26,.3)}
+.tnav-logo{display:flex;align-items:center;gap:.5rem}
+.tlm{display:flex;gap:2px;align-items:flex-end}
+.tlm-a{width:16px;height:16px;background:var(--g3);border-radius:2px}
+.tlm-b{width:16px;height:13px;background:var(--g4);border-radius:2px;transform:skewX(-6deg)}
+.tlm-c{width:9px;height:7px;background:var(--gold2)}
+.tlt{display:flex;flex-direction:column;line-height:1}
+.tlt-iso{font-family:var(--cond);font-size:9px;font-weight:800;color:var(--gold2);letter-spacing:1.5px}
+.tlt-main{font-family:var(--cond);font-size:13px;font-weight:700;color:#fff;letter-spacing:.3px}
+.tnav-links{display:flex;align-items:center;gap:.1rem}
+.tnl{font-family:var(--sans);font-size:.75rem;font-weight:500;color:rgba(255,255,255,.65);padding:.4rem .7rem;background:none;border:none;cursor:pointer;border-radius:4px;transition:color .15s,background .15s}
+.tnl:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tnl-cta{font-family:var(--cond);font-size:.8rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--g1);background:var(--gold2);padding:.38rem .95rem;border-radius:4px;border:none;cursor:pointer;transition:background .15s;margin-left:.3rem}
+.tnl-cta:hover{background:var(--gold)}
+
+/* ── PAGE SECTIONS ── */
+.pg-section{display:none}
+.pg-section.active{display:block}
+
+/* ── HOME HERO ── */
+.hero{background:var(--parch);padding:3rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-geo{position:absolute;top:-30px;left:-30px;width:220px;height:220px;pointer-events:none;opacity:.08}
+.hero-geo-r{position:absolute;top:-20px;right:-20px;width:180px;height:180px;pointer-events:none;opacity:.06}
+.hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.hero-top-logos{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.nedc-logo{display:flex;align-items:center;gap:.5rem}
+.nedc-mark{display:flex;gap:2px;align-items:flex-end}
+.nm-a{width:20px;height:20px;background:var(--g1);border-radius:2px}
+.nm-b{width:20px;height:15px;background:var(--g3);border-radius:2px;transform:skewX(-6deg)}
+.nm-c{width:11px;height:8px;background:var(--gold)}
+.nedc-name{font-family:var(--cond);font-size:18px;font-weight:800;color:var(--g1);letter-spacing:.5px}
+.ier-logo{display:flex;align-items:center;gap:.4rem}
+.ier-mark{display:flex;gap:2px;align-items:flex-end}
+.im-a{width:14px;height:14px;background:var(--g1);border-radius:1.5px}
+.im-b{width:14px;height:11px;background:var(--g3);border-radius:1.5px;transform:skewX(-6deg)}
+.im-c{width:8px;height:6px;background:var(--gold2)}
+.ier-text{display:flex;flex-direction:column;line-height:1}
+.ier-iso{font-family:var(--cond);font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.ier-exec{font-family:var(--cond);font-size:13px;font-weight:800;color:var(--g1)}
+.hero-title{font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--g1);margin-bottom:.4rem;line-height:1.2}
+.hero-tagline{font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--gold);margin-bottom:1rem}
+.hero-desc{font-family:var(--sans);font-size:.85rem;color:var(--text3);line-height:1.72;max-width:560px;margin:0 auto 1.75rem}
+/* hero event box */
+.hero-event-box{background:var(--parch2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1.5rem;margin-bottom:1.5rem;display:inline-flex;gap:2rem;align-items:center}
+.heb-item{text-align:center}
+.heb-label{font-family:var(--cond);font-size:.62rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);margin-bottom:.15rem}
+.heb-value{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--g1)}
+.heb-div{width:1px;height:32px;background:var(--border)}
+/* hero certs strip */
+.hero-cert-strip{font-family:var(--sans);font-size:.72rem;color:var(--text3);margin-bottom:1.5rem}
+.hero-cta-row{display:flex;justify-content:center;gap:.75rem}
+.hcta-primary{font-family:var(--cond);font-size:.88rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:var(--g1);color:#fff;padding:.65rem 1.5rem;border-radius:5px;border:none;cursor:pointer;transition:background .15s}
+.hcta-primary:hover{background:var(--g2)}
+.hcta-outline{font-family:var(--cond);font-size:.88rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:transparent;color:var(--g1);padding:.65rem 1.5rem;border-radius:5px;border:1.5px solid var(--g1);cursor:pointer;transition:all .15s}
+.hcta-outline:hover{background:var(--g1);color:#fff}
+
+/* countdown */
+.countdown{background:var(--g1);padding:.7rem 2rem;display:flex;align-items:center;justify-content:center;gap:2rem;border-bottom:2px solid var(--gold)}
+.cd-lbl{font-family:var(--cond);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.cd-units{display:flex;gap:1.25rem;align-items:center}
+.cd-u{text-align:center}
+.cd-n{font-family:var(--cond);font-size:1.4rem;font-weight:800;color:var(--gold2);line-height:1}
+.cd-nm{font-family:var(--sans);font-size:.58rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px}
+.cd-s{font-family:var(--cond);font-size:1.2rem;color:rgba(255,255,255,.25);margin-top:-4px}
+
+/* ── LANDING PANES SECTION ── */
+.panes-wrap{padding:2.5rem 2rem;max-width:900px;margin:0 auto}
+/* From Certification box */
+.cert-box{background:var(--parch2);border:1px solid var(--border2);border-radius:8px;padding:1.25rem 2rem;text-align:center;margin-bottom:2rem}
+.cert-box-rule{display:flex;align-items:center;gap:.75rem;justify-content:center;margin-bottom:.6rem}
+.cert-box-rule::before,.cert-box-rule::after{content:'';flex:1;height:1px;background:var(--border2)}
+.cert-box-title{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--g1);white-space:nowrap}
+.cert-box-text{font-family:var(--sans);font-size:.82rem;color:var(--text3);line-height:1.7;max-width:560px;margin:0 auto}
+/* the 4 panes */
+.panes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.pane{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1rem;cursor:pointer;transition:box-shadow .18s,transform .18s;position:relative;overflow:hidden}
+.pane:hover{box-shadow:0 8px 24px rgba(26,92,46,.1);transform:translateY(-3px)}
+.pane::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.pane.p1::before{background:var(--g1)}
+.pane.p2::before{background:#0d6b72}
+.pane.p3::before{background:var(--g3)}
+.pane.p4::before{background:var(--gold)}
+.pane-icon{width:40px;height:40px;margin-bottom:.75rem;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.p1 .pane-icon{background:rgba(26,92,46,.08)}
+.p2 .pane-icon{background:rgba(13,107,114,.08)}
+.p3 .pane-icon{background:rgba(61,160,88,.08)}
+.p4 .pane-icon{background:rgba(200,148,26,.1)}
+.pane-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--g1);margin-bottom:.4rem;line-height:1.2}
+.pane-desc{font-family:var(--sans);font-size:.75rem;color:var(--text3);line-height:1.58}
+.pane-footer{margin-top:.85rem;padding-top:.65rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.pane-cta{font-family:var(--cond);font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.p1 .pane-cta{color:var(--g1)}
+.p2 .pane-cta{color:#0d6b72}
+.p3 .pane-cta{color:var(--g2)}
+.p4 .pane-cta{color:var(--gold)}
+.pane-arr{display:flex;gap:2px}
+.par{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.par1{border-left:6px solid var(--g3)}
+.par2{border-left:6px solid var(--g4)}
+.par3{border-left:6px solid var(--gold2)}
+.pane-status{font-family:var(--sans);font-size:.66rem;color:var(--text3);display:flex;align-items:center;gap:.28rem}
+.sd{width:5px;height:5px;border-radius:50%;background:var(--g3)}
+.sd.pend{background:var(--gold2)}
+
+/* IMS strip */
+.ims-strip{background:var(--parch2);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.5rem;text-align:center;margin-bottom:0}
+.ims-title{font-family:var(--serif);font-size:.95rem;font-weight:600;color:var(--g1);margin-bottom:.85rem;display:flex;align-items:center;gap:.6rem;justify-content:center}
+.ims-title::before,.ims-title::after{content:'';flex:1;height:1px;background:var(--border2);max-width:80px}
+.ims-icons{display:flex;justify-content:center;gap:2rem}
+.ims-icon{text-align:center}
+.ims-circle{width:42px;height:42px;border-radius:50%;margin:0 auto .35rem;display:flex;align-items:center;justify-content:center;border:1.5px solid}
+.ims-circle.i1{background:rgba(26,92,46,.08);border-color:var(--g3)}
+.ims-circle.i2{background:rgba(13,107,114,.08);border-color:#5bb8c4}
+.ims-circle.i3{background:rgba(200,148,26,.1);border-color:var(--gold2)}
+.ims-circle.i4{background:rgba(61,160,88,.08);border-color:var(--g3)}
+.ims-circle.i5{background:rgba(26,92,46,.06);border-color:var(--g4)}
+.ims-name{font-family:var(--cond);font-size:.7rem;font-weight:700;color:var(--g1)}
+.ims-num{font-family:var(--sans);font-size:.58rem;color:var(--text3)}
+.ims-quote{font-family:var(--serif);font-size:.82rem;font-style:italic;color:var(--text3);margin-top:.9rem;border-top:1px solid var(--border);padding-top:.7rem}
+
+/* ── NEDC FOOTER BAR ── */
+.nedc-bar{background:var(--g1);padding:.75rem 2rem;display:flex;align-items:center;gap:1rem;border-top:2px solid var(--gold)}
+.nedc-bar-logo{display:flex;align-items:center;gap:.5rem}
+.nedc-bar-text{font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.55)}
+.nedc-bar-sep{width:1px;height:18px;background:rgba(255,255,255,.2)}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:flex-start;justify-content:center;padding:3rem 1rem;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--parch);border-radius:10px;max-width:700px;width:100%;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.modal-head{background:var(--g1);padding:1.4rem 1.75rem;position:relative;overflow:hidden}
+.mh-geo{position:absolute;top:-20px;right:-20px;width:120px;height:120px;pointer-events:none;opacity:.2}
+.mh-kicker{font-family:var(--cond);font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:.25rem}
+.mh-title{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#fff}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:1.5rem 1.75rem;max-height:70vh;overflow-y:auto}
+.ms-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--g1);margin:1rem 0 .45rem;padding-bottom:.3rem;border-bottom:1px solid var(--border)}
+.ms-title:first-child{margin-top:0}
+.ms-text{font-family:var(--sans);font-size:.81rem;color:var(--text2);line-height:1.72;margin-bottom:.6rem}
+.ms-hl{background:var(--gold-l);border:1px solid rgba(200,148,26,.2);border-left:3px solid var(--gold);border-radius:0 5px 5px 0;padding:.55rem .8rem;font-family:var(--sans);font-size:.78rem;color:#6a4008;line-height:1.62;margin:.7rem 0}
+.ms-ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.ms-ul li{font-family:var(--sans);font-size:.8rem;color:var(--text2);display:flex;gap:.45rem;line-height:1.5}
+.ms-ul li::before{content:'▶';font-size:.48rem;color:var(--g3);flex-shrink:0;margin-top:.28rem}
+.ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+.msg-item{background:var(--parch2);border:1px solid var(--border);border-radius:6px;padding:.6rem .8rem}
+.msg-title{font-family:var(--cond);font-size:.8rem;font-weight:700;color:var(--g1);margin-bottom:.15rem}
+.msg-desc{font-family:var(--sans);font-size:.72rem;color:var(--text3);line-height:1.48}
+
+/* ── REGISTER PAGE ── */
+.reg-page{max-width:840px;margin:0 auto;padding:2rem}
+.reg-page-title{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--g1);margin-bottom:.3rem}
+.reg-page-sub{font-family:var(--sans);font-size:.85rem;color:var(--text3);margin-bottom:2rem}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.reg-info{}
+.ri-phase{background:var(--parch2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;margin-bottom:.75rem}
+.ri-phase-letter{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:1.1rem;font-weight:800;margin-bottom:.5rem}
+.ri-phase-letter.a{background:rgba(26,92,46,.12);color:var(--g1)}
+.ri-phase-letter.b{background:rgba(200,148,26,.12);color:var(--gold)}
+.ri-phase-title{font-family:var(--cond);font-size:.88rem;font-weight:700;color:var(--g1);margin-bottom:.2rem}
+.ri-phase-desc{font-family:var(--sans);font-size:.75rem;color:var(--text3);line-height:1.58}
+/* form */
+.reg-form-box{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.rfb-top{height:5px;background:linear-gradient(90deg,var(--g1),var(--g3),var(--gold2))}
+.rfb-body{padding:1.5rem}
+.rf-title{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--g1);margin-bottom:.2rem}
+.rf-sub{font-family:var(--sans);font-size:.75rem;color:var(--text3);margin-bottom:1.1rem}
+.phase-toggle{display:flex;gap:.4rem;margin-bottom:1rem}
+.pt-btn{flex:1;padding:.5rem;border-radius:5px;border:1.5px solid var(--border2);background:var(--parch);font-family:var(--cond);font-size:.82rem;font-weight:700;color:var(--text3);cursor:pointer;transition:all .15s;text-align:center}
+.pt-btn.on{border-color:var(--g1);background:var(--g1);color:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.65rem}
+.fgrp{margin-bottom:.65rem}
+.flabel{font-family:var(--sans);font-size:.68rem;font-weight:600;color:var(--text2);margin-bottom:.25rem;display:block;text-transform:uppercase;letter-spacing:.4px}
+.finput{width:100%;padding:.55rem .75rem;border:1px solid var(--border2);border-radius:5px;font-family:var(--sans);font-size:.82rem;color:var(--text);background:var(--white);outline:none;transition:border-color .15s}
+.finput:focus{border-color:var(--g3)}
+.fselect-wrap{position:relative}
+.fselect-wrap::after{content:'▾';position:absolute;right:.65rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.7rem;pointer-events:none}
+.fselect-wrap select{appearance:none;-webkit-appearance:none}
+.fdivider{border:none;border-top:1px solid var(--border);margin:.8rem 0}
+.fsubmit{width:100%;padding:.75rem;border-radius:5px;border:none;background:var(--g1);color:#fff;font-family:var(--cond);font-size:.95rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .15s;margin-top:.4rem}
+.fsubmit:hover{background:var(--g2)}
+.fnote{font-family:var(--sans);font-size:.68rem;color:var(--text3);text-align:center;margin-top:.55rem;line-height:1.5}
+.fsuccess{display:none;text-align:center;padding:2rem 1rem}
+.fsucc-icon{width:52px;height:52px;border-radius:50%;background:rgba(26,92,46,.1);margin:0 auto .85rem;display:flex;align-items:center;justify-content:center}
+.fsucc-title{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--g1);margin-bottom:.4rem}
+.fsucc-text{font-family:var(--sans);font-size:.8rem;color:var(--text3);line-height:1.68}
+
+/* ── AGENDA PAGE ── */
+.agenda-page{max-width:820px;margin:0 auto;padding:2rem}
+.page-title{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--g1);margin-bottom:.25rem}
+.page-sub{font-family:var(--sans);font-size:.83rem;color:var(--text3);margin-bottom:1.5rem}
+.atabs{display:flex;gap:.4rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.atab{font-family:var(--cond);font-size:.82rem;font-weight:700;padding:.6rem 1.1rem;border:none;background:none;cursor:pointer;color:var(--text3);border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.atab.on{color:var(--g1);border-bottom-color:var(--g1)}
+.apanel{display:none}.apanel.on{display:block}
+.ai{display:flex;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.ai:last-child{border-bottom:none}
+.ai-time{font-family:var(--cond);font-size:.8rem;font-weight:700;color:var(--gold);min-width:68px;flex-shrink:0;padding-top:.1rem}
+.ai-dot{width:10px;height:10px;border-radius:2px;background:var(--g3);flex-shrink:0;margin-top:.22rem;transform:rotate(45deg)}
+.ai-dot.g{background:var(--gold2)}
+.ai-dot.s{background:var(--g1)}
+.ai-c{}
+.ai-title{font-family:var(--cond);font-size:.95rem;font-weight:700;color:var(--g1);margin-bottom:.15rem}
+.ai-desc{font-family:var(--sans);font-size:.77rem;color:var(--text3);line-height:1.58}
+.ai-badge{display:inline-block;font-family:var(--cond);font-size:.62rem;font-weight:700;padding:.08rem .4rem;border-radius:3px;letter-spacing:.3px;margin-left:.4rem;vertical-align:middle}
+.ab-c{background:rgba(200,148,26,.15);color:var(--gold)}
+.ab-s{background:rgba(26,92,46,.1);color:var(--g1)}
+
+/* ── UPDATES PAGE ── */
+.updates-page{max-width:840px;margin:0 auto;padding:2rem}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-bottom:2rem}
+.photo-ph{border-radius:8px;aspect-ratio:4/3;background:var(--parch2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;position:relative;overflow:hidden}
+.photo-geo-bg{position:absolute;top:0;right:0;width:70px;height:70px;pointer-events:none}
+.photo-ph svg{opacity:.2}
+.photo-ph p{font-family:var(--sans);font-size:.68rem;color:var(--text3);text-align:center}
+.updates-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.uc{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem}
+.uc-label{font-family:var(--cond);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.uc-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--g1);margin-bottom:.28rem;line-height:1.3}
+.uc-body{font-family:var(--sans);font-size:.76rem;color:var(--text3);line-height:1.62}
+.uc-date{font-family:var(--sans);font-size:.66rem;color:var(--text3);margin-top:.45rem;font-style:italic}
+.uc-badge{display:inline-block;font-family:var(--cond);font-size:.62rem;font-weight:700;padding:.1rem .45rem;border-radius:3px;background:rgba(26,92,46,.1);color:var(--g1);margin-top:.4rem}
+
+/* ── COMMS PAGE ── */
+.comms-page{max-width:840px;margin:0 auto;padding:2rem}
+.comms-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-top:1.5rem}
+.cc{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cc-top{height:80px;display:flex;align-items:flex-end;padding:.85rem 1rem;position:relative;overflow:hidden}
+.cc-geo{position:absolute;top:-15px;right:-15px;width:90px;height:90px;pointer-events:none}
+.cc-lbl{font-family:var(--cond);font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6);position:relative;z-index:1}
+.cc-body{padding:.9rem 1rem}
+.cc-title{font-family:var(--cond);font-size:.95rem;font-weight:700;color:var(--g1);margin-bottom:.3rem}
+.cc-desc{font-family:var(--sans);font-size:.74rem;color:var(--text3);line-height:1.6}
+.cc-list{list-style:none;margin-top:.55rem;display:flex;flex-direction:column;gap:.28rem}
+.cc-list li{font-family:var(--sans);font-size:.72rem;color:var(--text2);display:flex;gap:.35rem;line-height:1.4}
+.cc-list li::before{content:'›';color:var(--g3);font-weight:700;flex-shrink:0}
+
+/* section labels */
+.pg-lbl{font-family:var(--cond);font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.45rem;margin-bottom:.4rem}
+.pg-lbl::before{content:'';width:16px;height:1.5px;background:var(--gold)}
+</style>
+
+<div class="site">
+
+<!-- TOP NAV -->
+<nav class="tnav">
+  <div class="tnav-logo">
+    <div class="tlm"><div class="tlm-a"></div><div class="tlm-b"></div><div class="tlm-c"></div></div>
+    <div class="tlt"><span class="tlt-iso">ISO</span><span class="tlt-main">EXECUTIVE RETREAT 2026</span></div>
+  </div>
+  <div class="tnav-links">
+    <button class="tnl" onclick="showPage('home')">Home</button>
+    <button class="tnl" onclick="showPage('agenda')">Agenda</button>
+    <button class="tnl" onclick="showPage('comms')">Communications</button>
+    <button class="tnl" onclick="showPage('updates')">Updates & Photos</button>
+    <button class="tnl-cta" onclick="showPage('register')">Register</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div class="pg-section active" id="pg-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="hero-geo" viewBox="0 0 220 220"><polygon points="110,0 220,220 0,220" fill="#1a5c2e"/><polygon points="160,20 220,160 100,160" fill="#c8941a" opacity=".5"/></svg>
+    <svg class="hero-geo-r" viewBox="0 0 180 180"><polygon points="90,0 180,180 0,180" fill="#3da058"/><polygon points="130,15 180,130 80,130" fill="#c8941a" opacity=".4"/></svg>
+    <div class="hero-inner">
+      <div class="hero-top-logos">
+        <div class="nedc-logo">
+          <div class="nedc-mark"><div class="nm-a"></div><div class="nm-b"></div><div class="nm-c"></div></div>
+          <span class="nedc-name">NEDC</span>
+        </div>
+        <div class="ier-logo">
+          <div class="ier-mark"><div class="im-a"></div><div class="im-b"></div><div class="im-c"></div></div>
+          <div class="ier-text"><span class="ier-iso">ISO</span><span class="ier-exec">EXECUTIVE RETREAT</span></div>
+        </div>
+      </div>
+      <h1 class="hero-title">ISO Executive Retreat 2026</h1>
+      <p class="hero-tagline">Institutionalising Excellence: From Certification to Systems</p>
+      <p class="hero-desc">Welcome. This platform provides access to the tools, frameworks, and resources introduced during the NEDC ISO Executive Retreat. Register your attendance and explore the four resource areas below.</p>
+      <div class="hero-event-box">
+        <div class="heb-item"><div class="heb-label">Date</div><div class="heb-value">June 06, 2026</div></div>
+        <div class="heb-div"></div>
+        <div class="heb-item"><div class="heb-label">Venue</div><div class="heb-value">Onomo Allure Hotel, Abuja</div></div>
+        <div class="heb-div"></div>
+        <div class="heb-item"><div class="heb-label">Attendees</div><div class="heb-value">Phase A · 60 &nbsp;|&nbsp; Phase B · 300</div></div>
+      </div>
+      <div class="hero-cert-strip">ISO 9001 &nbsp;·&nbsp; ISO 45001 &nbsp;·&nbsp; ISO 37001 &nbsp;·&nbsp; ISO 37101 &nbsp;·&nbsp; ISO 14001 &nbsp;·&nbsp; Certified 28 November 2025 &nbsp;·&nbsp; Equal Assurance Pty Ltd</div>
+      <div class="hero-cta-row">
+        <button class="hcta-primary" onclick="showPage('register')">Register for the Retreat</button>
+        <button class="hcta-outline" onclick="document.querySelector('.panes-wrap').scrollIntoView({behavior:'smooth'})">Explore Resources</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown">
+    <span class="cd-lbl">Days to retreat</span>
+    <div class="cd-units">
+      <div class="cd-u"><div class="cd-n" id="cdd">54</div><div class="cd-nm">Days</div></div>
+      <div class="cd-s">:</div>
+      <div class="cd-u"><div class="cd-n" id="cdh">12</div><div class="cd-nm">Hrs</div></div>
+      <div class="cd-s">:</div>
+      <div class="cd-u"><div class="cd-n" id="cdm">30</div><div class="cd-nm">Min</div></div>
+      <div class="cd-s">:</div>
+      <div class="cd-u"><div class="cd-n" id="cds">00</div><div class="cd-nm">Sec</div></div>
+    </div>
+    <span class="cd-lbl">5 Standards · 1 Commission</span>
+  </div>
+
+  <!-- FOUR PANES -->
+  <div class="panes-wrap">
+    <!-- From Certification to Systems box -->
+    <div class="cert-box">
+      <div class="cert-box-rule"><span class="cert-box-title">From Certification to Systems</span></div>
+      <p class="cert-box-text">Excellence is not achieved through isolated standards, but through integrated systems that shape how institutions operate daily.</p>
+    </div>
+
+    <!-- THE 4 PANES -->
+    <div class="panes-grid">
+      <!-- Pane 1 -->
+      <div class="pane p1" onclick="openModal('m-materials')">
+        <div class="pane-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="12" height="17" rx="2" stroke="#1a5c2e" stroke-width="1.6"/><path d="M6 7h5M6 10h5M6 13h3" stroke="#1a5c2e" stroke-width="1.3" stroke-linecap="round"/><rect x="11" y="12" width="8" height="8" rx="1.2" fill="#c8941a"/><path d="M13.5 15.5h3M13.5 17.5h2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pane-title">Retreat Materials</div>
+        <div class="pane-desc">Materials will be made available following the retreat — briefing documents, programme, commitment cards, and all session notes.</div>
+        <div class="pane-footer">
+          <div class="pane-status"><div class="sd pend"></div>From June 1</div>
+          <div class="pane-arr"><div class="par par1"></div><div class="par par2"></div><div class="par par3"></div></div>
+        </div>
+      </div>
+      <!-- Pane 2 -->
+      <div class="pane p2" onclick="openModal('m-standards')">
+        <div class="pane-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="#0d6b72" stroke-width="1.6"/><circle cx="11" cy="11" r="4" stroke="#0d6b72" stroke-width="1.3"/><path d="M11 2.5v2M11 17.5v2M2.5 11h2M17.5 11h2" stroke="#0d6b72" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pane-title">ISO Standards Overview</div>
+        <div class="pane-desc">Overview of key ISO standards and their application within NEDC systems — what each standard requires and demands.</div>
+        <div class="pane-footer">
+          <div class="pane-status"><div class="sd"></div>Available now</div>
+          <div class="pane-arr"><div class="par par1"></div><div class="par par2"></div><div class="par par3"></div></div>
+        </div>
+      </div>
+      <!-- Pane 3 -->
+      <div class="pane p3" onclick="openModal('m-practice')">
+        <div class="pane-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="7" width="7" height="7" rx="1.2" stroke="#3da058" stroke-width="1.5"/><rect x="13" y="7" width="7" height="7" rx="1.2" stroke="#3da058" stroke-width="1.5"/><rect x="7.5" y="14" width="7" height="6" rx="1.2" stroke="#3da058" stroke-width="1.5"/><path d="M5.5 14v2.5h6.5M16.5 14v2.5h-2" stroke="#3da058" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pane-title">Systems in Practice</div>
+        <div class="pane-desc">Practical guidance on transitioning from standards to integrated systems — zone activities, scenarios, and the 90-day action plan.</div>
+        <div class="pane-footer">
+          <div class="pane-status"><div class="sd"></div>Available now</div>
+          <div class="pane-arr"><div class="par par1"></div><div class="par par2"></div><div class="par par3"></div></div>
+        </div>
+      </div>
+      <!-- Pane 4 -->
+      <div class="pane p4" onclick="openModal('m-tools')">
+        <div class="pane-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="8" height="11" rx="1.2" stroke="#c8941a" stroke-width="1.5"/><rect x="12" y="3" width="8" height="5" rx="1.2" stroke="#c8941a" stroke-width="1.5"/><rect x="12" y="11" width="8" height="8" rx="1.2" stroke="#c8941a" stroke-width="1.5"/><path d="M4 7h4M4 10h4" stroke="#c8941a" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pane-title">Tools &amp; Templates</div>
+        <div class="pane-desc">Templates and tools to support implementation across departments — SOP forms, risk logs, anti-bribery declarations, and more.</div>
+        <div class="pane-footer">
+          <div class="pane-status"><div class="sd pend"></div>From June 6</div>
+          <div class="pane-arr"><div class="par par1"></div><div class="par par2"></div><div class="par par3"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMS STRIP -->
+    <div class="ims-strip">
+      <div class="ims-title">Integrated Management System</div>
+      <div class="ims-icons">
+        <div class="ims-icon">
+          <div class="ims-circle i1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3a6 6 0 100 12A6 6 0 009 3zm-2 6l2 2 4-4" stroke="#1a5c2e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="ims-name">Quality</div><div class="ims-num">ISO 9001</div>
+        </div>
+        <div class="ims-icon">
+          <div class="ims-circle i2"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C5.5 4 3.5 6 3.5 9.5c0 3 2.5 4.5 5.5 5 3-.5 5.5-2 5.5-5C14.5 6 12.5 4 9 2z" stroke="#0d6b72" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+          <div class="ims-name">Safety</div><div class="ims-num">ISO 45001</div>
+        </div>
+        <div class="ims-icon">
+          <div class="ims-circle i3"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7.5" r="3" stroke="#c8941a" stroke-width="1.3"/><path d="M6.5 11c-1.8.5-3 1.8-3 3.5M11.5 11c1.8.5 3 1.8 3 3.5" stroke="#c8941a" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          <div class="ims-name">Anti-Bribery</div><div class="ims-num">ISO 37001</div>
+        </div>
+        <div class="ims-icon">
+          <div class="ims-circle i4"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3C7 5.5 6.5 7.5 7 10.5c.6 2 2 2.5 2 2.5s1.5-.5 2-2.5c.5-3 0-5-2-7.5z" stroke="#3da058" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+          <div class="ims-name">Sustainability</div><div class="ims-num">ISO 37101</div>
+        </div>
+        <div class="ims-icon">
+          <div class="ims-circle i5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#3da058" stroke-width="1.3"/><circle cx="9" cy="9" r="3" stroke="#6abf7a" stroke-width="1.2"/></svg></div>
+          <div class="ims-name">Environment</div><div class="ims-num">ISO 14001</div>
+        </div>
+      </div>
+      <div class="ims-quote">"Institutionalising excellence is not an achievement, but a continuous system."</div>
+    </div>
+  </div>
+
+  <!-- NEDC BAR -->
+  <div class="nedc-bar">
+    <div class="nedc-bar-logo">
+      <div class="nedc-mark"><div class="nm-a" style="width:14px;height:14px"></div><div class="nm-b" style="width:14px;height:11px"></div><div class="nm-c" style="width:8px;height:6px"></div></div>
+      <span style="font-family:var(--cond);font-size:13px;font-weight:800;color:#fff">NEDC</span>
+    </div>
+    <div class="nedc-bar-sep"></div>
+    <div class="nedc-bar-text">Governance, Compliance &amp; Service Reform Unit.</div>
+    <div style="margin-left:auto;display:flex;gap:3px">
+      <div style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--g3);opacity:.6"></div>
+      <div style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--g4);opacity:.4"></div>
+      <div style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--gold2);opacity:.55"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ AGENDA PAGE ═══════════ -->
+<div class="pg-section" id="pg-agenda">
+  <div class="agenda-page">
+    <div class="pg-lbl">Retreat Programme</div>
+    <div class="page-title">Event Agenda</div>
+    <div class="page-sub">June 06, 2026 · Onomo Allure Hotel, Abuja · Two phases — Executive (Phase A) and Mid-Level (Phase B).</div>
+    <div class="atabs">
+      <button class="atab on" onclick="switchTab('a',this)">Phase A — Executive</button>
+      <button class="atab" onclick="switchTab('b',this)">Phase B — Mid-Level</button>
+    </div>
+    <div class="apanel on" id="ap-a">
+      <div class="ai"><div class="ai-time">08:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Registration &amp; Networking</div><div class="ai-desc">Executive registration desk. IER-branded executive folders and branded materials distributed on arrival. Welcome refreshments.</div></div></div>
+      <div class="ai"><div class="ai-time">08:30</div><div class="ai-dot s"></div><div class="ai-c"><div class="ai-title">Opening Address <span class="ai-badge ab-s">Plenary</span></div><div class="ai-desc">Welcome address by the Managing Director/CEO. Overview of NEDC's multi-standard ISO achievement and the purpose of this retreat.</div></div></div>
+      <div class="ai"><div class="ai-time">08:50</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">Session 1: ISO at Leadership Level <span class="ai-badge ab-s">Session</span></div><div class="ai-desc">What each of the five ISO standards demands of senior leadership. Accountability gaps. Governance expectations for the period ahead. Facilitator: [TBC]</div></div></div>
+      <div class="ai"><div class="ai-time">10:30</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Tea Break</div></div></div>
+      <div class="ai"><div class="ai-time">10:50</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">Session 2: Directorate ISO Accountability Review <span class="ai-badge ab-s">Workshop</span></div><div class="ai-desc">Small-group format by directorate cluster. Each group identifies compliance status and key gaps. Rapporteur documents outputs.</div></div></div>
+      <div class="ai"><div class="ai-time">12:30</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Lunch</div></div></div>
+      <div class="ai"><div class="ai-time">13:30</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">Session 3: Building ISO Governance Structures <span class="ai-badge ab-s">Session</span></div><div class="ai-desc">Define the internal governance framework for sustaining certification. Assign accountability structures. Review the role of internal audits. Facilitator: [TBC]</div></div></div>
+      <div class="ai"><div class="ai-time">15:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Tea Break</div></div></div>
+      <div class="ai"><div class="ai-time">15:15</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Session 4: The ISO Commitment Ceremony <span class="ai-badge ab-c">Ceremony</span></div><div class="ai-desc">Each executive signs and submits a personalised ISO Commitment Declaration. Selected commitments read aloud. Cards archived for the Management Review.</div></div></div>
+      <div class="ai"><div class="ai-time">16:00</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">Session 5: Sustaining the Standard <span class="ai-badge ab-s">Session</span></div><div class="ai-desc">Surveillance audit timeline reviewed. Next steps. 90-day action plan framework agreed.</div></div></div>
+      <div class="ai"><div class="ai-time">17:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Closing Remarks — MD/CEO</div></div></div>
+      <div class="ai"><div class="ai-time">17:15</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">End of Proceedings</div></div></div>
+    </div>
+    <div class="apanel" id="ap-b">
+      <div class="ai"><div class="ai-time">08:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Registration &amp; Zone Passport Distribution</div><div class="ai-desc">Check-in at registration desk. ISO Zone Passport and branded jotter issued on arrival. Zone map provided for the day's activities.</div></div></div>
+      <div class="ai"><div class="ai-time">08:30</div><div class="ai-dot s"></div><div class="ai-c"><div class="ai-title">Opening Address &amp; MC Welcome <span class="ai-badge ab-s">Plenary</span></div><div class="ai-desc">Energising opening by the MC. Overview of NEDC's five ISO certifications. How the zone passport system works.</div></div></div>
+      <div class="ai"><div class="ai-time">09:00</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">ISO Zone Exploration — Morning Block <span class="ai-badge ab-s">Interactive</span></div><div class="ai-desc">Attendees rotate through five ISO Thematic Zones: Quality Trail · Safety Spot-the-Risk · Integrity Scenarios · Sustainability Before/After · Environment Activity. Collect stamps in your Zone Passport.</div></div></div>
+      <div class="ai"><div class="ai-time">10:30</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Break + ISO Pledge Wall Opens</div><div class="ai-desc">Add your commitment note to the Pledge Wall in your standard's colour.</div></div></div>
+      <div class="ai"><div class="ai-time">11:00</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">Plenary: ISO in Plain Language <span class="ai-badge ab-s">Session</span></div><div class="ai-desc">Facilitator-led session translating each ISO standard into everyday NEDC work behaviours. Real scenarios. Real implications.</div></div></div>
+      <div class="ai"><div class="ai-time">13:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Lunch</div></div></div>
+      <div class="ai"><div class="ai-time">14:00</div><div class="ai-dot"></div><div class="ai-c"><div class="ai-title">ISO in Your Directorate <span class="ai-badge ab-s">Workshop</span></div><div class="ai-desc">Department-specific breakout discussions. Identify your top three ISO compliance actions for the next 90 days.</div></div></div>
+      <div class="ai"><div class="ai-time">15:30</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">ISO Knowledge Quiz <span class="ai-badge ab-c">Quiz</span></div><div class="ai-desc">10 questions across all five standards. Results shared at department level within one week.</div></div></div>
+      <div class="ai"><div class="ai-time">16:00</div><div class="ai-dot g"></div><div class="ai-c"><div class="ai-title">Zone Passport Completion &amp; Closing</div><div class="ai-desc">Submit completed Zone Passports. ISO Culture Carrier completions announced. Closing remarks.</div></div></div>
+    </div>
+  </div>
+  <div class="nedc-bar"><div class="nedc-bar-logo"><div class="nedc-mark"><div class="nm-a" style="width:14px;height:14px"></div><div class="nm-b" style="width:14px;height:11px"></div><div class="nm-c" style="width:8px;height:6px"></div></div><span style="font-family:var(--cond);font-size:13px;font-weight:800;color:#fff">NEDC</span></div><div class="nedc-bar-sep"></div><div class="nedc-bar-text">Governance, Compliance &amp; Service Reform Unit.</div></div>
+</div>
+
+<!-- ═══════════ REGISTER PAGE ═══════════ -->
+<div class="pg-section" id="pg-register">
+  <div class="reg-page">
+    <div class="pg-lbl">Attendance Registration</div>
+    <div class="reg-page-title">Register for the Retreat</div>
+    <div class="reg-page-sub">The NEDC ISO Executive Retreat 2026 is an internal Commission event. Registration is required for attendance confirmation and name badge preparation.</div>
+    <div class="reg-grid">
+      <div class="reg-info">
+        <div class="ri-phase">
+          <div class="ri-phase-letter a">A</div>
+          <div class="ri-phase-title">Phase A — Executive Retreat</div>
+          <div class="ri-phase-desc">Managing Director, Executive Directors, Directors, and Board Members. Full-day programme including the ISO Commitment Ceremony (Session 4). Executive folder and materials pack. June 06, 2026 · 60 attendees maximum.</div>
+        </div>
+        <div class="ri-phase">
+          <div class="ri-phase-letter b">B</div>
+          <div class="ri-phase-title">Phase B — Mid-Level Retreat</div>
+          <div class="ri-phase-desc">Senior Managers, Managers, and Assistant Managers across all directorates. Full ISO Zone experience, zone passport, pledge wall, and knowledge quiz. Date to be confirmed via internal communications. Up to 300 staff.</div>
+        </div>
+        <div style="background:var(--parch2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;font-family:var(--sans);font-size:.75rem;color:var(--text3);line-height:1.62">
+          <strong style="color:var(--g1)">Queries:</strong> Contact the Governance, Compliance &amp; Service Reform Unit at <strong>governance@nedc.gov.ng</strong> or +234 803 377 6162.
+        </div>
+      </div>
+      <div class="reg-form-box">
+        <div class="rfb-top"></div>
+        <div class="rfb-body">
+          <div id="form-view">
+            <div class="rf-title">Register Your Attendance</div>
+            <div class="rf-sub">Complete all fields. Used to prepare your name badge and attendance record.</div>
+            <div class="phase-toggle">
+              <button class="pt-btn on" id="pt-a" onclick="setPhaseTab('a')">Phase A — Executive</button>
+              <button class="pt-btn" id="pt-b" onclick="setPhaseTab('b')">Phase B — Mid-Level</button>
+            </div>
+            <div class="frow">
+              <div><label class="flabel">First Name *</label><input class="finput" type="text" placeholder="e.g. Mohammed"></div>
+              <div><label class="flabel">Last Name *</label><input class="finput" type="text" placeholder="e.g. Alkali"></div>
+            </div>
+            <div class="fgrp"><label class="flabel">Title *</label><div class="fselect-wrap"><select class="finput"><option value="">Select title</option><option>Dr.</option><option>Prof.</option><option>Alhaji</option><option>Alhaja</option><option>Engr.</option><option>Barr.</option><option>Mr.</option><option>Mrs.</option><option>Ms.</option></select></div></div>
+            <div class="fgrp"><label class="flabel">Official Designation *</label><input class="finput" type="text" placeholder="e.g. Director, Finance &amp; Accounts"></div>
+            <div class="fgrp"><label class="flabel">Directorate *</label><div class="fselect-wrap"><select class="finput"><option value="">Select directorate</option><option>Office of the MD/CEO</option><option>Infrastructure &amp; Project Implementation</option><option>Finance &amp; Accounts</option><option>Administration &amp; Human Resources</option><option>Monitoring &amp; Evaluation</option><option>Governance, Compliance &amp; Service Reform</option><option>Procurement</option><option>Legal Services</option><option>ICT &amp; Communications</option><option>Environment &amp; Sustainability</option><option>Governing Board Office</option><option>Other</option></select></div></div>
+            <div class="fgrp" id="exec-lvl"><label class="flabel">Executive Level *</label><div class="fselect-wrap"><select class="finput"><option value="">Select level</option><option>Managing Director / CEO</option><option>Executive Director</option><option>Director</option><option>Board Member</option><option>Special Adviser</option></select></div></div>
+            <div class="frow">
+              <div><label class="flabel">Official Email *</label><input class="finput" type="email" placeholder="name@nedc.gov.ng"></div>
+              <div><label class="flabel">Phone Number *</label><input class="finput" type="tel" placeholder="+234 800 000 0000"></div>
+            </div>
+            <div class="fgrp"><label class="flabel">Dietary / Accessibility Needs</label><input class="finput" type="text" placeholder="Optional"></div>
+            <div class="fdivider"></div>
+            <label style="display:flex;align-items:flex-start;gap:.45rem;cursor:pointer;margin-bottom:.6rem">
+              <input type="checkbox" style="margin-top:2px;accent-color:var(--g1)">
+              <span style="font-family:var(--sans);font-size:.72rem;color:var(--text3);line-height:1.55">I consent to photography and video at this event for NEDC communications purposes.</span>
+            </label>
+            <button class="fsubmit" onclick="submitReg()">Submit Registration</button>
+            <div class="fnote">Confirmation sent by Governance, Compliance &amp; Service Reform Unit to your official email.</div>
+          </div>
+          <div class="fsuccess" id="form-success">
+            <div class="fsucc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-9" stroke="#1a5c2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="fsucc-title">Registration Submitted</div>
+            <div class="fsucc-text">Thank you. Your registration has been received. A confirmation will be sent to your official NEDC email address from the Governance, Compliance &amp; Service Reform Unit. Contact <strong>governance@nedc.gov.ng</strong> for queries.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nedc-bar"><div class="nedc-bar-logo"><div class="nedc-mark"><div class="nm-a" style="width:14px;height:14px"></div><div class="nm-b" style="width:14px;height:11px"></div><div class="nm-c" style="width:8px;height:6px"></div></div><span style="font-family:var(--cond);font-size:13px;font-weight:800;color:#fff">NEDC</span></div><div class="nedc-bar-sep"></div><div class="nedc-bar-text">Governance, Compliance &amp; Service Reform Unit.</div></div>
+</div>
+
+<!-- ═══════════ COMMS PAGE ═══════════ -->
+<div class="pg-section" id="pg-comms">
+  <div class="comms-page">
+    <div class="pg-lbl">Digital Communications</div>
+    <div class="page-title">Communications Plan</div>
+    <div class="page-sub">A structured content and communications campaign runs 3 weeks before through 2 weeks after the retreat — across both phases.</div>
+    <div class="comms-grid">
+      <div class="cc">
+        <div class="cc-top" style="background:var(--g1)">
+          <svg class="cc-geo" viewBox="0 0 90 90"><polygon points="45,0 90,90 0,90" fill="#3da058" opacity="0.5"/><polygon points="68,10 90,65 46,65" fill="#c8941a" opacity="0.4"/></svg>
+          <div class="cc-lbl">Phase A · Executive</div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-title">Executive Communications</div>
+          <div class="cc-desc">Formal, statesmanlike communications from the MD/CEO office to all senior leadership.</div>
+          <ul class="cc-list">
+            <li>Formal invitation + 2-page context brief (3 weeks pre)</li>
+            <li>ISO Standards Primer — 5 emails, one per standard (2 weeks pre)</li>
+            <li>Official Programme PDF (1 week pre)</li>
+            <li>Day-before WhatsApp card with MD/CEO quote</li>
+            <li>Day-of LinkedIn post (institutional channel)</li>
+            <li>Post-retreat executive summary document</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="cc-top" style="background:var(--gold)">
+          <svg class="cc-geo" viewBox="0 0 90 90"><polygon points="45,0 90,90 0,90" fill="rgba(255,255,255,0.2)"/><polygon points="68,10 90,65 46,65" fill="rgba(255,255,255,0.15)"/></svg>
+          <div class="cc-lbl">Phase B · Mid-Level</div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-title">Mid-Level Campaign</div>
+          <div class="cc-desc">Energising, plain-language campaign via WhatsApp broadcast and social media.</div>
+          <ul class="cc-list">
+            <li>ISO Awareness Countdown — 5 WhatsApp posts (3 weeks pre)</li>
+            <li>"What Does ISO Mean For Me?" 7-slide carousel</li>
+            <li>30-second staff voice video (film 5 weeks out)</li>
+            <li>Logistics &amp; what-to-expect email (1 week pre)</li>
+            <li>Day-before activation card + WhatsApp Status</li>
+            <li>Live break prompts on event day</li>
+            <li>"What I'm Doing Differently" — 10-day post series</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="cc-top" style="background:var(--text2)">
+          <svg class="cc-geo" viewBox="0 0 90 90"><polygon points="45,0 90,90 0,90" fill="#6abf7a" opacity="0.4"/><polygon points="68,10 90,65 46,65" fill="#c8941a" opacity="0.3"/></svg>
+          <div class="cc-lbl">Post-Event Embedding</div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-title">Embedding Campaign</div>
+          <div class="cc-desc">Two-week campaign ensuring retreat outcomes translate into institutional behaviour change.</div>
+          <ul class="cc-list">
+            <li>Post-event social post with Pledge Wall photography</li>
+            <li>Executive commitment register (Phase A)</li>
+            <li>Knowledge quiz results — department infographic</li>
+            <li>ISO Culture Carrier completion list</li>
+            <li>90-day action plan reminder</li>
+            <li>First Management Review briefing (90 days post)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nedc-bar"><div class="nedc-bar-logo"><div class="nedc-mark"><div class="nm-a" style="width:14px;height:14px"></div><div class="nm-b" style="width:14px;height:11px"></div><div class="nm-c" style="width:8px;height:6px"></div></div><span style="font-family:var(--cond);font-size:13px;font-weight:800;color:#fff">NEDC</span></div><div class="nedc-bar-sep"></div><div class="nedc-bar-text">Governance, Compliance &amp; Service Reform Unit.</div></div>
+</div>
+
+<!-- ═══════════ UPDATES & PHOTOS PAGE ═══════════ -->
+<div class="pg-section" id="pg-updates">
+  <div class="updates-page">
+    <div class="pg-lbl">Event Gallery &amp; Updates</div>
+    <div class="page-title">Photos &amp; Post-Event Updates</div>
+    <div class="page-sub">Official photography and event updates will be published here following the retreat on June 06, 2026.</div>
+    <div class="photo-grid">
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#1a5c2e"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>Opening Plenary<br><em>Available June 06</em></p></div>
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#c8941a"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>ISO Commitment Ceremony<br><em>Available June 06</em></p></div>
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#3da058"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>Zone Activities<br><em>Available June 06</em></p></div>
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#6abf7a"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>ISO Pledge Wall<br><em>Available June 06</em></p></div>
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#1a5c2e"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>Executive Group Photo<br><em>Available June 06</em></p></div>
+      <div class="photo-ph"><svg class="photo-geo-bg" viewBox="0 0 70 70"><polygon points="35,0 70,70 0,70" fill="#c8941a"/></svg><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="18" rx="2.5" stroke="#3da058" stroke-width="1.4"/><circle cx="14" cy="15" r="5" stroke="#3da058" stroke-width="1.3"/></svg><p>Zone Passport Completion<br><em>Available June 06</em></p></div>
+    </div>
+    <div class="updates-grid">
+      <div class="uc"><div class="uc-label">Announcement</div><div class="uc-title">ISO Executive Retreat 2026 — Date Confirmed</div><div class="uc-body">The NEDC ISO Executive Retreat 2026 has been confirmed for June 06, 2026 at Onomo Allure Hotel, Abuja. Phase A invitations circulate from May 16; Phase B from May 23.</div><div class="uc-date">Published: April 2026</div><div class="uc-badge">Confirmed</div></div>
+      <div class="uc"><div class="uc-label">Action Required</div><div class="uc-title">Registration Now Open for Both Phases</div><div class="uc-body">Staff registration for Phase A and Phase B is now open via the Register tab. Phase A is by formal invitation. Phase B is open to all Senior Managers, Managers, and Assistant Managers.</div><div class="uc-date">Published: May 2026</div><div class="uc-badge">Register Now</div></div>
+      <div class="uc"><div class="uc-label">Post-Event · Coming Soon</div><div class="uc-title">Executive Commitment Register</div><div class="uc-body">Following the ISO Commitment Ceremony in Session 4, a full register of executive commitments will be published here. It will be tabled at the Management Review 90 days post-retreat.</div><div class="uc-date">Available: June 2026</div><div class="uc-badge" style="background:rgba(200,148,26,.15);color:var(--gold)">Pending</div></div>
+      <div class="uc"><div class="uc-label">Post-Event · Coming Soon</div><div class="uc-title">Knowledge Quiz Results — Department Scores</div><div class="uc-body">Department-level aggregate results from the ISO Knowledge Quiz (Phase B) will be published within one week of the retreat. Results are anonymised at individual level.</div><div class="uc-date">Available: June 13, 2026</div><div class="uc-badge" style="background:rgba(200,148,26,.15);color:var(--gold)">Pending</div></div>
+    </div>
+  </div>
+  <div class="nedc-bar" style="margin-top:2rem"><div class="nedc-bar-logo"><div class="nedc-mark"><div class="nm-a" style="width:14px;height:14px"></div><div class="nm-b" style="width:14px;height:11px"></div><div class="nm-c" style="width:8px;height:6px"></div></div><span style="font-family:var(--cond);font-size:13px;font-weight:800;color:#fff">NEDC</span></div><div class="nedc-bar-sep"></div><div class="nedc-bar-text">Governance, Compliance &amp; Service Reform Unit.</div></div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- Retreat Materials -->
+<div class="modal-bg" id="m-materials" onclick="closeMod(event,'m-materials')">
+  <div class="modal-box">
+    <div class="modal-head"><svg class="mh-geo" viewBox="0 0 120 120"><polygon points="60,0 120,120 0,120" fill="#3da058" opacity="0.7"/><polygon points="90,10 120,80 60,80" fill="#c8941a" opacity="0.5"/></svg><div class="mh-kicker">Resource Platform</div><div class="mh-title">Retreat Materials</div><button class="modal-close" onclick="document.getElementById('m-materials').classList.remove('open')">✕</button></div>
+    <div class="modal-body">
+      <div class="ms-hl">All materials are for internal NEDC use only. Registered participants receive access from June 1, 2026 via their official NEDC email address.</div>
+      <div class="ms-title">Pre-Event Preparatory Documents</div>
+      <div class="ms-grid">
+        <div class="msg-item"><div class="msg-title">Context Brief (A-02)</div><div class="msg-desc">2-page retreat context and objectives — what was certified and why this retreat matters</div></div>
+        <div class="msg-item"><div class="msg-title">ISO Primer Series (A-03–07)</div><div class="msg-desc">Five-part email primer — one per standard — for executive preparation</div></div>
+        <div class="msg-item"><div class="msg-title">Official Programme (A-08)</div><div class="msg-desc">Full session agenda with timings, facilitators, and session objectives</div></div>
+        <div class="msg-item"><div class="msg-title">Self-Assessment Brief (A-12)</div><div class="msg-desc">Directorate ISO compliance self-assessment for Phase A Session 2</div></div>
+        <div class="msg-item"><div class="msg-title">Commitment Card (A-X02)</div><div class="msg-desc">Executive ISO Commitment Declaration — what it asks and how the ceremony works</div></div>
+        <div class="msg-item"><div class="msg-title">ISO In Plain Language</div><div class="msg-desc">Five educational cards translating each standard for mid-level staff</div></div>
+      </div>
+      <div class="ms-title">Post-Event Materials (Available from June 13)</div>
+      <ul class="ms-ul">
+        <li>Executive Commitment Register — all signed declarations</li>
+        <li>Post-Retreat Executive Summary document</li>
+        <li>Knowledge Quiz results infographic (department-level)</li>
+        <li>Zone Passport completion list — ISO Culture Carriers</li>
+        <li>90-day ISO Action Plan template</li>
+        <li>Management Review briefing (90 days post-retreat)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ISO Standards -->
+<div class="modal-bg" id="m-standards" onclick="closeMod(event,'m-standards')">
+  <div class="modal-box">
+    <div class="modal-head" style="background:#0d6b72"><svg class="mh-geo" viewBox="0 0 120 120"><polygon points="60,0 120,120 0,120" fill="#3da058" opacity="0.6"/></svg><div class="mh-kicker">Five Standards · One System</div><div class="mh-title">ISO Standards Overview</div><button class="modal-close" onclick="document.getElementById('m-standards').classList.remove('open')">✕</button></div>
+    <div class="modal-body">
+      <div class="ms-title">ISO 9001:2015 — Quality Management Systems</div>
+      <p class="ms-text">Ensures NEDC's processes for delivering services and projects consistently meet quality standards. Requires documented procedures, measurable quality objectives, regular management reviews, and corrective actions. <strong>Cert No: NEDQ01-CCQ001 · Valid to 10 November 2028.</strong></p>
+      <div class="ms-title">ISO 45001:2018 — Occupational Health &amp; Safety</div>
+      <p class="ms-text">Requires NEDC to systematically identify hazards, assess risks, and implement controls across all operations and project sites before incidents occur. Incidents and near-misses must be investigated and documented. <strong>Cert No: NEDQ01-CCWW01 · Valid to 10 November 2028.</strong></p>
+      <div class="ms-title">ISO 37001:2016 — Anti-Bribery Management</div>
+      <p class="ms-text">Verified systems to prevent, detect, and respond to bribery and corruption. Requires a documented anti-bribery policy, due diligence on business associates, conflict of interest declarations, a protected speak-up channel, and mandatory staff training. <strong>Cert No: NEDQ01-CVEN01 · Valid to 3 November 2026.</strong></p>
+      <div class="ms-title">ISO 37101:2016 — Sustainable Development in Communities</div>
+      <p class="ms-text">NEDC's projects must demonstrate long-term community resilience — not just delivery metrics. Social inclusion, economic sustainability, and governance quality are formal design considerations. <strong>Cert No: NEDQ01-CVMS01 · Valid to 3 November 2026.</strong></p>
+      <div class="ms-title">ISO 14001:2015 — Environmental Management System</div>
+      <p class="ms-text">Certified system for managing environmental impacts across all NEDC operations. Environmental objectives must be set, tracked, and reported. Project approvals must include documented environmental considerations. <strong>Cert No: NEDQ01-CCE01 · Valid to 10 November 2028.</strong></p>
+      <div class="ms-hl">All five certifications awarded by Equal Assurance Pty Ltd (JAS-ANZ accredited) on 28 November 2025. ISO 37001 and ISO 37101 renewals are due November 2026.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Systems in Practice -->
+<div class="modal-bg" id="m-practice" onclick="closeMod(event,'m-practice')">
+  <div class="modal-box">
+    <div class="modal-head" style="background:var(--g2)"><svg class="mh-geo" viewBox="0 0 120 120"><polygon points="60,0 120,120 0,120" fill="#6abf7a" opacity="0.6"/></svg><div class="mh-kicker">From Certification to Systems</div><div class="mh-title">Systems in Practice</div><button class="modal-close" onclick="document.getElementById('m-practice').classList.remove('open')">✕</button></div>
+    <div class="modal-body">
+      <p class="ms-text">ISO certification confirms the right systems exist. "Systems in practice" means those systems operate in real daily decisions — not just on paper. This section provides practical frameworks and NEDC-specific scenarios for each standard.</p>
+      <div class="ms-title">The Five ISO Thematic Zone Activities (Phase B)</div>
+      <div class="ms-grid">
+        <div class="msg-item"><div class="msg-title">Quality Zone (ISO 9001)</div><div class="msg-desc">The Quality Trail — trace a real NEDC project through 7 ISO 9001 checkpoint flags across the project lifecycle</div></div>
+        <div class="msg-item"><div class="msg-title">Safety Zone (ISO 45001)</div><div class="msg-desc">Spot the Risk — find 12 hidden safety hazards in a simulated NEDC construction site poster</div></div>
+        <div class="msg-item"><div class="msg-title">Integrity Zone (ISO 37001)</div><div class="msg-desc">What Would You Do? — five real-world NEDC integrity dilemma scenarios with ISO-compliant responses</div></div>
+        <div class="msg-item"><div class="msg-title">Sustainability Zone (ISO 37101)</div><div class="msg-desc">Before/after NEDC project comparison — identify sustainability principles applied or missing</div></div>
+        <div class="msg-item"><div class="msg-title">Environment Zone (ISO 14001)</div><div class="msg-desc">Environmental impact identification in a project scenario — what controls ISO 14001 requires</div></div>
+        <div class="msg-item"><div class="msg-title">Knowledge Quiz (10 questions)</div><div class="msg-desc">Practical questions across all five standards. Department-level results shared within one week</div></div>
+      </div>
+      <div class="ms-title">The 90-Day Action Plan Framework</div>
+      <ul class="ms-ul">
+        <li>Identify one undocumented process per standard in your directorate</li>
+        <li>Assign a named ISO focal point per directorate</li>
+        <li>Schedule the first internal compliance check 30 days post-retreat</li>
+        <li>Submit directorate ISO action plan to Governance Unit within 21 days</li>
+        <li>Surveillance audit preparation confirmed with Equal Assurance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Tools & Templates -->
+<div class="modal-bg" id="m-tools" onclick="closeMod(event,'m-tools')">
+  <div class="modal-box">
+    <div class="modal-head" style="background:var(--gold)"><svg class="mh-geo" viewBox="0 0 120 120"><polygon points="60,0 120,120 0,120" fill="rgba(255,255,255,0.2)"/></svg><div class="mh-kicker">Downloads</div><div class="mh-title">Tools &amp; Templates</div><button class="modal-close" onclick="document.getElementById('m-tools').classList.remove('open')">✕</button></div>
+    <div class="modal-body">
+      <div class="ms-hl">All templates available for download from June 6, 2026. Registered participants receive a download link via their official NEDC email.</div>
+      <div class="ms-title">ISO 9001 — Quality Management</div>
+      <ul class="ms-ul"><li>Standard Operating Procedure (SOP) template — editable Word format</li><li>Corrective Action Log template</li><li>Management Review agenda template</li><li>Process mapping worksheet</li></ul>
+      <div class="ms-title">ISO 45001 — Health &amp; Safety</div>
+      <ul class="ms-ul"><li>Hazard Identification and Risk Assessment (HIRA) form</li><li>Incident and Near-Miss Report template</li><li>Site Safety Inspection checklist</li><li>Safety Training Log</li></ul>
+      <div class="ms-title">ISO 37001 — Anti-Bribery</div>
+      <ul class="ms-ul"><li>Conflict of Interest Declaration form</li><li>Gift and Hospitality Register template</li><li>Anti-Bribery Due Diligence checklist (for contractors/vendors)</li><li>Speak-Up/Whistleblowing procedure summary</li></ul>
+      <div class="ms-title">ISO 37101 &amp; 14001 — Sustainability &amp; Environment</div>
+      <ul class="ms-ul"><li>Community Impact Assessment template</li><li>Environmental Aspect and Impact Register</li><li>Sustainability indicators tracking sheet</li></ul>
+      <div class="ms-title">Directorate Action Planning</div>
+      <ul class="ms-ul"><li>90-Day ISO Action Plan template (Excel format)</li><li>Directorate ISO Self-Assessment Form (editable PDF)</li><li>ISO Compliance Status dashboard template</li></ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /site -->
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.pg-section').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  document.querySelector('.site').scrollTop=0;
+}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeMod(e,id){if(e.target===document.getElementById(id))document.getElementById(id).classList.remove('open')}
+function switchTab(ph,btn){
+  document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('ap-'+ph).classList.add('on');
+  btn.classList.add('on');
+}
+function setPhaseTab(ph){
+  document.getElementById('pt-a').classList.toggle('on',ph==='a');
+  document.getElementById('pt-b').classList.toggle('on',ph==='b');
+  document.getElementById('exec-lvl').style.display=ph==='a'?'block':'none';
+}
+function submitReg(){
+  document.getElementById('form-view').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+// Countdown
+function tick(){
+  var t=new Date('2026-06-06T08:00:00')-new Date();
+  if(t<0)t=0;
+  var d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);
+  document.getElementById('cdd').textContent=String(d).padStart(2,'0');
+  document.getElementById('cdh').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdm').textContent=String(m).padStart(2,'0');
+  document.getElementById('cds').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+</script>
